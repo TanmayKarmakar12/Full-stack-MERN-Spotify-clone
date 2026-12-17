@@ -112,6 +112,7 @@ async function CreateAlbum(req, res) {
                 music: album.music,
             }
         });
+        
     } catch (err) {
         console.error(err);
         return res.status(500).json({ message: "Failed to create album" });
@@ -173,11 +174,4 @@ async function getAlbumById(req, res) {
     });
 }
 
-module.exports = {
-    createMusic,
-    CreateAlbum,
-    getMyTracks,
-    getAllMusics,
-    getAllAlbums,
-    getAlbumById
-};
+module.exports = { createMusic, CreateAlbum, getMyTracks, getAllMusics, getAllAlbums, getAlbumById };

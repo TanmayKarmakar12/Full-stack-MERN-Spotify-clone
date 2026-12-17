@@ -12,10 +12,16 @@ export default function Home() {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    api.get('/music/albums').then((res) => setAlbums(res.data.albums || []));
-    api.get('/music').then((res) => setSongs(res.data.music || []));
-  }, []);
+    api
+      .get('/music/albums')
+      .then((res) => setAlbums(res.data.albums || []))
+      .catch((err) => console.error('Albums fetch error:', err.response?.data || err.message));
 
+    api
+      .get('/music')
+      .then((res) => setSongs(res.data.music || []))
+      .catch((err) => console.error('Songs fetch error:', err.response?.data || err.message));
+  }, []);
   const filteredSongs = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     if (!query) return [];
