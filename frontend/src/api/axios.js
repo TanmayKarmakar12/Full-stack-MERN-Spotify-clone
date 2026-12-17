@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://full-stack-mern-spotify-clone-odpw.vercel.app/api',
+  baseURL: 'http://localhost:3000/api',
   withCredentials: true, 
 });
 
